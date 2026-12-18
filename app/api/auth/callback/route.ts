@@ -23,20 +23,20 @@ type VercelIdToken = JWTPayload & {
 };
 
 function getClientId() {
-  const clientId = process.env.NEXT_PUBLIC_VERCEL_APP_CLIENT_ID;
+  const clientId = process.env.CLIENT_ID;
 
   if (!clientId) {
-    throw new Error("NEXT_PUBLIC_VERCEL_APP_CLIENT_ID is not set");
+    throw new Error("CLIENT_ID is not set");
   }
 
   return clientId;
 }
 
 function getClientSecret() {
-  const clientSecret = process.env.VERCEL_APP_CLIENT_SECRET;
+  const clientSecret = process.env.CLIENT_SECRET;
 
   if (!clientSecret) {
-    throw new Error("VERCEL_APP_CLIENT_SECRET is not set");
+    throw new Error("CLIENT_SECRET is not set");
   }
 
   return clientSecret;

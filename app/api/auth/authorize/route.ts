@@ -7,10 +7,10 @@ function generateSecureRandomString() {
 }
 
 function getClientId() {
-  const clientId = process.env.NEXT_PUBLIC_VERCEL_APP_CLIENT_ID;
+  const clientId = process.env.CLIENT_ID;
 
   if (!clientId) {
-    throw new Error("NEXT_PUBLIC_VERCEL_APP_CLIENT_ID is not set");
+    throw new Error("CLIENT_ID is not set");
   }
 
   return clientId;
