@@ -7,10 +7,10 @@ function generateSecureRandomString() {
 }
 
 function getClientId() {
-  const clientId = process.env.CLIENT_ID;
+  const clientId = process.env.NEXT_PUBLIC_VERCEL_APP_CLIENT_ID;
 
   if (!clientId) {
-    throw new Error("CLIENT_ID is not set");
+    throw new Error("NEXT_PUBLIC_VERCEL_APP_CLIENT_ID is not set");
   }
 
   return clientId;
@@ -50,7 +50,7 @@ export async function GET(request: NextRequest) {
   });
 
   const params = new URLSearchParams({
-    client_id: getClientId(),
+    NEXT_PUBLIC_VERCEL_APP_CLIENT_ID: getClientId(),
     code_challenge: codeChallenge,
     code_challenge_method: "S256",
     nonce,

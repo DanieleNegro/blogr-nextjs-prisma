@@ -6,7 +6,7 @@ export async function POST(request: NextRequest) {
   const accessToken = cookieStore.get("access_token")?.value;
 
   if (accessToken) {
-    const credentials = `${process.env.CLIENT_ID}:${process.env.CLIENT_SECRET}`;
+    const credentials = `${process.env.NEXT_PUBLIC_VERCEL_APP_CLIENT_ID}:${process.env.VERCEL_APP_CLIENT_SECRET}`;
 
     await fetch("https://api.vercel.com/login/oauth/token/revoke", {
       method: "POST",

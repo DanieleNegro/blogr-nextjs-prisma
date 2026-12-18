@@ -23,20 +23,20 @@ type VercelIdToken = JWTPayload & {
 };
 
 function getClientId() {
-  const clientId = process.env.CLIENT_ID;
+  const clientId = process.env.NEXT_PUBLIC_VERCEL_APP_CLIENT_ID;
 
   if (!clientId) {
-    throw new Error("CLIENT_ID is not set");
+    throw new Error("NEXT_PUBLIC_VERCEL_APP_CLIENT_ID is not set");
   }
 
   return clientId;
 }
 
 function getClientSecret() {
-  const clientSecret = process.env.CLIENT_SECRET;
+  const clientSecret = process.env.VERCEL_APP_CLIENT_SECRET;
 
   if (!clientSecret) {
-    throw new Error("CLIENT_SECRET is not set");
+    throw new Error("VERCEL_APP_CLIENT_SECRET is not set");
   }
 
   return clientSecret;
@@ -57,8 +57,8 @@ async function exchangeCodeForToken(
       "Content-Type": "application/x-www-form-urlencoded",
     },
     body: new URLSearchParams({
-      client_id: getClientId(),
-      client_secret: getClientSecret(),
+      NEXT_PUBLIC_VERCEL_APP_CLIENT_ID: getClientId(),
+      VERCEL_APP_CLIENT_SECRET: getClientSecret(),
       code,
       code_verifier: codeVerifier,
       grant_type: "authorization_code",
